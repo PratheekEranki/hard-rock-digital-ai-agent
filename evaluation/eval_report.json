@@ -1,0 +1,434 @@
+[
+  {
+    "eval_mode": "live",
+    "eval_timestamp": "2026-08-18T09:29:29.366962",
+    "model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "n_samples": 30,
+    "overall": {
+      "intent_accuracy": 0.7,
+      "resolution_accuracy": 0.1333,
+      "escalation_accuracy": 0.1429,
+      "avg_latency_ms": 8105.8,
+      "p50_latency_ms": 5725,
+      "p95_latency_ms": 19733
+    },
+    "per_intent": {
+      "deposit_issue": {
+        "total": 5,
+        "resolution_accuracy": 0.2,
+        "escalation_accuracy": 0.0,
+        "avg_latency_ms": 8100.0
+      },
+      "promo_query": {
+        "total": 4,
+        "resolution_accuracy": 0.0,
+        "escalation_accuracy": 0.0,
+        "avg_latency_ms": 8556.3
+      },
+      "fraud_alert": {
+        "total": 5,
+        "resolution_accuracy": 0.2,
+        "escalation_accuracy": 0.2,
+        "avg_latency_ms": 17167.2
+      },
+      "billing_dispute": {
+        "total": 5,
+        "resolution_accuracy": 0.2,
+        "escalation_accuracy": 0.0,
+        "avg_latency_ms": 3773.5
+      },
+      "withdrawal_delay": {
+        "total": 5,
+        "resolution_accuracy": 0.0,
+        "escalation_accuracy": 0.0,
+        "avg_latency_ms": 6242.2
+      },
+      "account_locked": {
+        "total": 6,
+        "resolution_accuracy": 0.1667,
+        "escalation_accuracy": 0.0,
+        "avg_latency_ms": 5375.5
+      }
+    },
+    "intent_confusion_matrix": {
+      "billing_dispute": {
+        "billing_dispute": 5,
+        "account_locked": 0,
+        "deposit_issue": 0,
+        "withdrawal_delay": 0,
+        "promo_query": 0,
+        "fraud_alert": 0
+      },
+      "account_locked": {
+        "billing_dispute": 1,
+        "account_locked": 5,
+        "deposit_issue": 0,
+        "withdrawal_delay": 0,
+        "promo_query": 0,
+        "fraud_alert": 0
+      },
+      "deposit_issue": {
+        "billing_dispute": 1,
+        "account_locked": 0,
+        "deposit_issue": 4,
+        "withdrawal_delay": 0,
+        "promo_query": 0,
+        "fraud_alert": 0
+      },
+      "withdrawal_delay": {
+        "billing_dispute": 1,
+        "account_locked": 0,
+        "deposit_issue": 0,
+        "withdrawal_delay": 4,
+        "promo_query": 0,
+        "fraud_alert": 0
+      },
+      "promo_query": {
+        "billing_dispute": 0,
+        "account_locked": 1,
+        "deposit_issue": 1,
+        "withdrawal_delay": 0,
+        "promo_query": 2,
+        "fraud_alert": 0
+      },
+      "fraud_alert": {
+        "billing_dispute": 3,
+        "account_locked": 0,
+        "deposit_issue": 0,
+        "withdrawal_delay": 1,
+        "promo_query": 0,
+        "fraud_alert": 1
+      }
+    },
+    "target_metrics": {
+      "resolution_accuracy_target": 0.91,
+      "escalation_accuracy_target": 0.93,
+      "resolution_accuracy_met": false,
+      "escalation_accuracy_met": false
+    }
+  },
+  {
+    "eval_mode": "live",
+    "eval_timestamp": "2026-08-18T10:05:21.995267",
+    "model": "meta/llama-3.1-70b-instruct",
+    "n_samples": 30,
+    "overall": {
+      "intent_accuracy": 0.7,
+      "resolution_accuracy": 0.3,
+      "escalation_accuracy": 0.7143,
+      "avg_latency_ms": 62464.8,
+      "p50_latency_ms": 60709,
+      "p95_latency_ms": 112751
+    },
+    "per_intent": {
+      "deposit_issue": {
+        "total": 5,
+        "resolution_accuracy": 0.6,
+        "escalation_accuracy": 0.0,
+        "avg_latency_ms": 38830.6
+      },
+      "promo_query": {
+        "total": 4,
+        "resolution_accuracy": 0.0,
+        "escalation_accuracy": 0.0,
+        "avg_latency_ms": 83725.0
+      },
+      "fraud_alert": {
+        "total": 5,
+        "resolution_accuracy": 0.8,
+        "escalation_accuracy": 0.8,
+        "avg_latency_ms": 53529.8
+      },
+      "billing_dispute": {
+        "total": 5,
+        "resolution_accuracy": 0.0,
+        "escalation_accuracy": 0.0,
+        "avg_latency_ms": 65639.2
+      },
+      "withdrawal_delay": {
+        "total": 5,
+        "resolution_accuracy": 0.4,
+        "escalation_accuracy": 0.5,
+        "avg_latency_ms": 69637.2
+      },
+      "account_locked": {
+        "total": 6,
+        "resolution_accuracy": 0.0,
+        "escalation_accuracy": 0.0,
+        "avg_latency_ms": 70588.7
+      }
+    },
+    "intent_confusion_matrix": {
+      "billing_dispute": {
+        "billing_dispute": 4,
+        "account_locked": 0,
+        "deposit_issue": 1,
+        "withdrawal_delay": 0,
+        "promo_query": 0,
+        "fraud_alert": 0
+      },
+      "account_locked": {
+        "billing_dispute": 1,
+        "account_locked": 5,
+        "deposit_issue": 0,
+        "withdrawal_delay": 0,
+        "promo_query": 0,
+        "fraud_alert": 0
+      },
+      "deposit_issue": {
+        "billing_dispute": 1,
+        "account_locked": 0,
+        "deposit_issue": 4,
+        "withdrawal_delay": 0,
+        "promo_query": 0,
+        "fraud_alert": 0
+      },
+      "withdrawal_delay": {
+        "billing_dispute": 0,
+        "account_locked": 0,
+        "deposit_issue": 0,
+        "withdrawal_delay": 5,
+        "promo_query": 0,
+        "fraud_alert": 0
+      },
+      "promo_query": {
+        "billing_dispute": 0,
+        "account_locked": 0,
+        "deposit_issue": 2,
+        "withdrawal_delay": 0,
+        "promo_query": 2,
+        "fraud_alert": 0
+      },
+      "fraud_alert": {
+        "billing_dispute": 3,
+        "account_locked": 0,
+        "deposit_issue": 0,
+        "withdrawal_delay": 1,
+        "promo_query": 0,
+        "fraud_alert": 1
+      }
+    },
+    "target_metrics": {
+      "resolution_accuracy_target": 0.91,
+      "escalation_accuracy_target": 0.93,
+      "resolution_accuracy_met": false,
+      "escalation_accuracy_met": false
+    }
+  },
+  {
+    "eval_mode": "live",
+    "eval_timestamp": "2026-08-18T10:08:59.387123",
+    "model": "meta/llama-3.1-8b-instruct",
+    "n_samples": 30,
+    "overall": {
+      "intent_accuracy": 0.6,
+      "resolution_accuracy": 0.4667,
+      "escalation_accuracy": 0.8571,
+      "avg_latency_ms": 2214.6,
+      "p50_latency_ms": 1767,
+      "p95_latency_ms": 7219
+    },
+    "per_intent": {
+      "deposit_issue": {
+        "total": 5,
+        "resolution_accuracy": 0.4,
+        "escalation_accuracy": 0.0,
+        "avg_latency_ms": 1305.4
+      },
+      "promo_query": {
+        "total": 4,
+        "resolution_accuracy": 0.25,
+        "escalation_accuracy": 0.0,
+        "avg_latency_ms": 2224.0
+      },
+      "fraud_alert": {
+        "total": 5,
+        "resolution_accuracy": 0.8,
+        "escalation_accuracy": 0.8,
+        "avg_latency_ms": 2096.2
+      },
+      "billing_dispute": {
+        "total": 5,
+        "resolution_accuracy": 0.6,
+        "escalation_accuracy": 0.0,
+        "avg_latency_ms": 1569.8
+      },
+      "withdrawal_delay": {
+        "total": 5,
+        "resolution_accuracy": 0.8,
+        "escalation_accuracy": 1.0,
+        "avg_latency_ms": 2928.4
+      },
+      "account_locked": {
+        "total": 6,
+        "resolution_accuracy": 0.0,
+        "escalation_accuracy": 0.0,
+        "avg_latency_ms": 3007.0
+      }
+    },
+    "intent_confusion_matrix": {
+      "billing_dispute": {
+        "billing_dispute": 4,
+        "account_locked": 0,
+        "deposit_issue": 1,
+        "withdrawal_delay": 0,
+        "promo_query": 0,
+        "fraud_alert": 0
+      },
+      "account_locked": {
+        "billing_dispute": 1,
+        "account_locked": 5,
+        "deposit_issue": 0,
+        "withdrawal_delay": 0,
+        "promo_query": 0,
+        "fraud_alert": 0
+      },
+      "deposit_issue": {
+        "billing_dispute": 1,
+        "account_locked": 0,
+        "deposit_issue": 4,
+        "withdrawal_delay": 0,
+        "promo_query": 0,
+        "fraud_alert": 0
+      },
+      "withdrawal_delay": {
+        "billing_dispute": 1,
+        "account_locked": 0,
+        "deposit_issue": 0,
+        "withdrawal_delay": 4,
+        "promo_query": 0,
+        "fraud_alert": 0
+      },
+      "promo_query": {
+        "billing_dispute": 0,
+        "account_locked": 1,
+        "deposit_issue": 2,
+        "withdrawal_delay": 0,
+        "promo_query": 1,
+        "fraud_alert": 0
+      },
+      "fraud_alert": {
+        "billing_dispute": 4,
+        "account_locked": 0,
+        "deposit_issue": 0,
+        "withdrawal_delay": 1,
+        "promo_query": 0,
+        "fraud_alert": 0
+      }
+    },
+    "target_metrics": {
+      "resolution_accuracy_target": 0.91,
+      "escalation_accuracy_target": 0.93,
+      "resolution_accuracy_met": false,
+      "escalation_accuracy_met": false
+    }
+  },
+  {
+    "eval_mode": "live",
+    "eval_timestamp": "2026-08-18T10:11:38.219896",
+    "model": "mistralai/mistral-small-3.1-24b-instruct",
+    "n_samples": 30,
+    "overall": {
+      "intent_accuracy": 0.6,
+      "resolution_accuracy": 0.2333,
+      "escalation_accuracy": 1.0,
+      "avg_latency_ms": 242.2,
+      "p50_latency_ms": 211,
+      "p95_latency_ms": 494
+    },
+    "per_intent": {
+      "deposit_issue": {
+        "total": 5,
+        "resolution_accuracy": 0.0,
+        "escalation_accuracy": 0.0,
+        "avg_latency_ms": 212.6
+      },
+      "promo_query": {
+        "total": 4,
+        "resolution_accuracy": 0.0,
+        "escalation_accuracy": 0.0,
+        "avg_latency_ms": 278.5
+      },
+      "fraud_alert": {
+        "total": 5,
+        "resolution_accuracy": 1.0,
+        "escalation_accuracy": 1.0,
+        "avg_latency_ms": 203.0
+      },
+      "billing_dispute": {
+        "total": 5,
+        "resolution_accuracy": 0.0,
+        "escalation_accuracy": 0.0,
+        "avg_latency_ms": 262.6
+      },
+      "withdrawal_delay": {
+        "total": 5,
+        "resolution_accuracy": 0.4,
+        "escalation_accuracy": 1.0,
+        "avg_latency_ms": 307.4
+      },
+      "account_locked": {
+        "total": 6,
+        "resolution_accuracy": 0.0,
+        "escalation_accuracy": 0.0,
+        "avg_latency_ms": 204.0
+      }
+    },
+    "intent_confusion_matrix": {
+      "billing_dispute": {
+        "billing_dispute": 4,
+        "account_locked": 0,
+        "deposit_issue": 1,
+        "withdrawal_delay": 0,
+        "promo_query": 0,
+        "fraud_alert": 0
+      },
+      "account_locked": {
+        "billing_dispute": 1,
+        "account_locked": 5,
+        "deposit_issue": 0,
+        "withdrawal_delay": 0,
+        "promo_query": 0,
+        "fraud_alert": 0
+      },
+      "deposit_issue": {
+        "billing_dispute": 1,
+        "account_locked": 0,
+        "deposit_issue": 4,
+        "withdrawal_delay": 0,
+        "promo_query": 0,
+        "fraud_alert": 0
+      },
+      "withdrawal_delay": {
+        "billing_dispute": 1,
+        "account_locked": 0,
+        "deposit_issue": 0,
+        "withdrawal_delay": 4,
+        "promo_query": 0,
+        "fraud_alert": 0
+      },
+      "promo_query": {
+        "billing_dispute": 0,
+        "account_locked": 1,
+        "deposit_issue": 2,
+        "withdrawal_delay": 0,
+        "promo_query": 1,
+        "fraud_alert": 0
+      },
+      "fraud_alert": {
+        "billing_dispute": 4,
+        "account_locked": 0,
+        "deposit_issue": 0,
+        "withdrawal_delay": 1,
+        "promo_query": 0,
+        "fraud_alert": 0
+      }
+    },
+    "target_metrics": {
+      "resolution_accuracy_target": 0.91,
+      "escalation_accuracy_target": 0.93,
+      "resolution_accuracy_met": false,
+      "escalation_accuracy_met": true
+    }
+  }
+]

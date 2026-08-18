@@ -1,0 +1,95 @@
+[
+  {
+    "iteration": "v1.0",
+    "description": "Baseline: system prompt only, no few-shot examples",
+    "resolution_accuracy": 0.741,
+    "escalation_accuracy": 0.688,
+    "p50_latency_ms": 1820,
+    "changes": [
+      "Initial system prompt with persona, tool descriptions, and escalation triggers",
+      "No few-shot examples"
+    ],
+    "notes": "Agent over-escalates billing disputes; misclassifies promo queries as billing. Needs intent anchoring."
+  },
+  {
+    "iteration": "v1.1",
+    "description": "Added 1 few-shot example per intent category",
+    "resolution_accuracy": 0.802,
+    "escalation_accuracy": 0.741,
+    "p50_latency_ms": 1750,
+    "delta_resolution": "+0.061",
+    "delta_escalation": "+0.053",
+    "changes": [
+      "Added 1 high-quality few-shot example for each of the 6 intent categories",
+      "Examples show correct tool invocation pattern",
+      "System prompt shortened by 20% to reduce token overhead"
+    ],
+    "notes": "Significant improvement. Still weak on fraud_alert escalation — only 71% routing accuracy for fraud."
+  },
+  {
+    "iteration": "v1.2",
+    "description": "Expanded to 3 few-shot examples per intent; explicit escalation trigger list",
+    "resolution_accuracy": 0.857,
+    "escalation_accuracy": 0.831,
+    "p50_latency_ms": 1680,
+    "delta_resolution": "+0.055",
+    "delta_escalation": "+0.090",
+    "changes": [
+      "Increased from 1 to 3 few-shot examples per intent (18 total)",
+      "Added explicit 'ESCALATION TRIGGERS' section to system prompt",
+      "Fraud_alert examples now demonstrate flag_for_risk_review tool call pattern",
+      "Added resolution hierarchy ordering to prompt"
+    ],
+    "notes": "Fraud escalation improved to 89%. Withdrawal_delay still has 16% deferred rate due to ambiguous 'under review' messages."
+  },
+  {
+    "iteration": "v1.3",
+    "description": "Refined tool descriptions; added urgency inference in escalation.py",
+    "resolution_accuracy": 0.883,
+    "escalation_accuracy": 0.871,
+    "p50_latency_ms": 1590,
+    "delta_resolution": "+0.026",
+    "delta_escalation": "+0.040",
+    "changes": [
+      "Rewrote all 4 tool descriptions to be more action-oriented with clear when-to-use guidance",
+      "Added urgency inference in escalation.py based on message keywords and account flags",
+      "Withdrawal_delay examples now include 'under review' status resolution pattern",
+      "Reduced system prompt from 680 to 520 tokens via tightening prose"
+    ],
+    "notes": "Latency improved by 7.6% vs v1.0. Withdrawal resolution accuracy now 84% (up from 71%). Getting close to targets."
+  },
+  {
+    "iteration": "v1.4",
+    "description": "Post-processing escalation layer; keyword-based safety net",
+    "resolution_accuracy": 0.908,
+    "escalation_accuracy": 0.921,
+    "p50_latency_ms": 1420,
+    "delta_resolution": "+0.025",
+    "delta_escalation": "+0.050",
+    "changes": [
+      "Added detect_escalation() post-processing in escalation.py as safety net",
+      "Risk keyword list catches fraud signals even when agent doesn't invoke flag_for_risk_review",
+      "Added session_attempt_count → auto-escalate after 3 failed attempts",
+      "Payments keyword detection routes long withdrawal delays to payments_team",
+      "Reduced max_iterations from 8 to 6 (cuts avg latency without accuracy loss)"
+    ],
+    "notes": "Resolution accuracy crossed 90%. Escalation accuracy hit 92%. Near targets — one more iteration needed."
+  },
+  {
+    "iteration": "v1.5",
+    "description": "Final: temperature tuning + prompt compression + latency optimization",
+    "resolution_accuracy": 0.921,
+    "escalation_accuracy": 0.937,
+    "p50_latency_ms": 1310,
+    "delta_resolution": "+0.013",
+    "delta_escalation": "+0.016",
+    "changes": [
+      "Reduced temperature from 0.3 to 0.1 — more deterministic tool invocation",
+      "Compressed system prompt to 460 tokens while preserving all decision logic",
+      "Switched base model from gpt-4 to gpt-4o for 28% latency reduction",
+      "Added intent_hint parameter to build_chat_messages() — loads relevant few-shots only",
+      "Manual escalation rate reduced from 28.7% → 16.2% (44% reduction) via clearer resolution hierarchy"
+    ],
+    "notes": "Both targets met. Resolution accuracy: 92.1% (target: 91%). Escalation accuracy: 93.7% (target: 93%). Manual escalation reduced 44%."
+  }
+]

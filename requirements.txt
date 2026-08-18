@@ -1,0 +1,28 @@
+# Hard Rock Digital — AI Customer Operations Agent
+# Python 3.11+
+
+# LLM & Agent Framework
+langchain==0.3.7
+langchain-openai==0.2.9
+langchain-core==0.3.19
+openai==1.55.3
+
+# API Layer
+fastapi==0.115.4
+uvicorn[standard]==0.32.1
+pydantic==2.10.1
+
+# Dashboard & UI
+gradio==5.6.0
+huggingface_hub<1.0,>=0.25.0  # gradio 5.6.0's oauth module needs HfFolder/whoami, removed in huggingface_hub 1.x
+plotly==5.24.1
+
+# Data & Storage
+pandas==2.2.3
+faker==33.1.0
+
+# Environment Configuration
+python-dotenv==1.0.1
+
+# Standard library (no install needed):
+# sqlite3, json, csv, pathlib, datetime, uuid, argparse, logging, os, sys, re, time
