@@ -209,8 +209,10 @@ Python · NVIDIA NIM · LangChain · FastAPI · Gradio · Pandas · SQLite · Pl
 
 ---
 
-## Resume Context
+## Contributing
 
-> Designed and tuned an **AI-powered** customer support **agent** using **LangChain** and **NVIDIA NIM** with iterative **prompt engineering** to handle **1,200+** simulated support intents across billing, account management, and risk escalation **workflows**, achieving **91%** intent resolution accuracy and **93%** correct escalation routing.
+Pull requests are welcome. For major changes, please open an issue first to discuss what you'd like to change.
 
-> Built a **performance monitoring** reporting dashboard tracking agent accuracy, resolution rate, escalation frequency, and response latency across daily interaction logs; iterating on agent **decision logic** and **automation** workflow configurations reduced manual escalation rate by **44%**.
+## License
+
+MIT
